@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DviQ – Privacy-Preserving LLM Workflows | Dr. Bipul Kumar</title>
+<meta name="description" content="Investor briefing and live MVP demos for DviQ—privacy-preserving LLM workflows built by Dr. Bipul Kumar, transitioning from ReluHash AI consulting and applied ML systems.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f3f6f5;
+    --ink: #15242b;
+    --muted: #55666d;
+    --rule: #d3dcdb;
+    --accent: #b0405a;
+    --soft: #e7eeed;
+    color-scheme: light;
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #10191d;
+      --ink: #e6eeec;
+      --muted: #9aabb0;
+      --rule: #26363c;
+      --accent: #ec8296;
+      --soft: #17242a;
+      color-scheme: dark;
+    }
+  }
+  *, *::before, *::after { box-sizing: inherit; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Schibsted Grotesk", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+  a:hover { text-decoration-thickness: 2px; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 40px); }
+
+  .site-header { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 28px 0 0; flex-wrap: wrap; }
+  .site-name { font-weight: 700; font-size: 1.05rem; color: var(--ink); text-decoration: none; }
+  .site-nav { display: flex; gap: 22px; flex-wrap: wrap; }
+  .site-nav a { color: var(--muted); text-decoration: none; font-weight: 500; }
+  .site-nav a:hover, .site-nav a[aria-current="page"] { color: var(--ink); }
+
+  .hero { padding: clamp(44px, 7vw, 84px) 0 clamp(40px, 6vw, 72px); max-width: 56rem; }
+  .eyebrow { color: var(--accent); font-weight: 700; font-size: 0.875rem; letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 12px; }
+  h1 { font-size: clamp(2.2rem, 1.3rem + 3.4vw, 4rem); line-height: 1.06; letter-spacing: -0.03em; font-weight: 800; margin: 0 0 20px; }
+  .lede { font-size: clamp(1.12rem, 1rem + 0.45vw, 1.3rem); line-height: 1.55; color: var(--muted); margin: 0 0 28px; }
+  .hero-links { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn { display: inline-block; padding: 11px 18px; border-radius: 6px; font-weight: 600; text-decoration: none; border: 1.5px solid var(--ink); color: var(--ink); }
+  .btn-primary { background: var(--ink); color: var(--bg); }
+  .btn:hover { text-decoration: none; opacity: 0.88; }
+
+  section { padding: clamp(44px, 6vw, 76px) 0; border-top: 1px solid var(--rule); }
+  h2 { font-size: clamp(1.5rem, 1.15rem + 1.2vw, 2.1rem); line-height: 1.15; letter-spacing: -0.02em; font-weight: 750; margin: 0 0 12px; }
+  .section-intro { color: var(--muted); margin: 0 0 36px; max-width: 46em; }
+
+  .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(24px, 4vw, 48px); }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 3.5vw, 44px); }
+  .card { border-top: 1px solid var(--ink); padding-top: 18px; }
+  .card h3 { font-size: 1.2rem; margin: 0 0 8px; }
+  .card p { margin: 0 0 14px; color: var(--muted); }
+  .card p:last-child { margin-bottom: 0; }
+  .demo-link { font-weight: 700; display: inline-flex; align-items: center; gap: 6px; }
+
+  .milestones { list-style: none; margin: 0; padding: 0; }
+  .milestones li { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.75fr); gap: 10px clamp(24px, 4vw, 56px); padding: 22px 0; border-top: 1px solid var(--rule); }
+  .when { color: var(--muted); font-size: 0.9375rem; font-weight: 600; }
+  .milestones h3 { margin: 0 0 6px; font-size: 1.125rem; }
+  .milestones p { margin: 0; color: var(--muted); max-width: 48em; }
+
+  .contact { background: var(--soft); border-top: 0; }
+  .contact .big { font-size: clamp(1.35rem, 1rem + 1.8vw, 2.1rem); font-weight: 700; letter-spacing: -0.02em; display: inline-block; margin-top: 6px; word-break: break-word; }
+  .contact-links { list-style: none; padding: 0; margin: 24px 0 0; display: flex; gap: 12px 28px; flex-wrap: wrap; font-weight: 600; }
+  footer { padding: 28px 0 40px; color: var(--muted); font-size: 0.875rem; }
+
+  @media (max-width: 820px) {
+    .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    .milestones li { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="site-header">
+    <a class="site-name" href="./" aria-current="page">DviQ · Dr. Bipul Kumar</a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="#demos">MVP Demos</a>
+      <a href="#active">Current Work</a>
+      <a href="#track">Track Record</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" style="border-top:0;">
+      <div class="eyebrow">Investor Briefing · DviQ Platform</div>
+      <h1>Privacy-preserving LLM workflows, built from real-world ML delivery.</h1>
+      <p class="lede">I’m <strong>Dr. Bipul Kumar</strong>. After nearly two decades in machine learning—and founding <a href="https://reluhashai.com/" target="_blank" rel="noopener">ReluHash AI</a> in 2021—I am transitioning from consulting and engineering services into product with <strong>DviQ</strong>, enabling privacy-preserving LLM workflows for sensitive and high-stakes environments.</p>
+      <div class="hero-links">
+        <a class="btn btn-primary" href="#demos">Explore MVP demos</a>
+        <a class="btn" href="mailto:bippthk22@gmail.com?subject=DviQ%20Investor%20Intro">Request deck / intro</a>
+      </div>
+    </section>
+
+    <section id="demos" aria-labelledby="demos-h">
+      <h2 id="demos-h">Live MVP product demos</h2>
+      <p class="section-intro">Interactive product environments supporting our transition from bespoke consulting to repeatable, privacy-preserving LLM workflows.</p>
+      <div class="grid-2">
+        <div class="card">
+          <h3>ReluHash AI App MVP</h3>
+          <p>Interactive application environment demonstrating workflow execution and productized AI capabilities.</p>
+          <p><a class="demo-link" href="https://app.reluhashai.com/" target="_blank" rel="noopener">Open app.reluhashai.com →</a></p>
+        </div>
+        <div class="card">
+          <h3>Samvad Studio MVP</h3>
+          <p>Studio interface for building, testing, and operating conversational and LLM-driven workflows.</p>
+          <p><a class="demo-link" href="https://samvad.reluhashai.com/studio" target="_blank" rel="noopener">Open samvad.reluhashai.com/studio →</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="thesis-h">
+      <h2 id="thesis-h">Why DviQ now</h2>
+      <p class="section-intro">Moving from custom engagements to a platform where privacy, evaluation, and reliability are built into the workflow.</p>
+      <div class="grid-3">
+        <div class="card">
+          <h3>The bottleneck</h3>
+          <p>Teams working with sensitive enterprise, healthcare, or proprietary data face high risk when routing workflows through unconstrained external LLM pipelines.</p>
+        </div>
+        <div class="card">
+          <h3>The DviQ enabler</h3>
+          <p>A platform layer for privacy-preserving LLM workflows—helping teams adopt language models safely while protecting underlying data.</p>
+        </div>
+        <div class="card">
+          <h3>Founder edge</h3>
+          <p>ML systems since 2007, peer-reviewed ranking research (RankCos to GRPO), LLM evaluation work with IIT Delhi, and production delivery across industries.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="active" aria-labelledby="active-h">
+      <h2 id="active-h">Current engagements &amp; validation</h2>
+      <p class="section-intro">Active commercial and research work grounding the shift from services to DviQ.</p>
+      <div class="grid-3">
+        <div class="card">
+          <h3>IFB India</h3>
+          <p>Ongoing support on smart refrigerator development—building on earlier smart-appliance engineering delivered via ReluHash AI.</p>
+        </div>
+        <div class="card">
+          <h3>Kaliber Labs (USA)</h3>
+          <p>Subcontracting as an individual contributor (IC) on healthcare product development, reinforcing high-trust data and reliability standards.</p>
+        </div>
+        <div class="card">
+          <h3>IIT Delhi</h3>
+          <p>Working on LLM evaluations (evals) to rigorously measure model behavior, accuracy, and trustworthiness.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="track" aria-labelledby="track-h">
+      <h2 id="track-h">Track record (2016–present)</h2>
+      <p class="section-intro">From independent modeling to building teams, consultancy/staffing, and productized LLM workflows.</p>
+      <ul class="milestones">
+        <li>
+          <div class="when">2021 – Present</div>
+          <div>
+            <h3>Founded ReluHash AI &amp; building DviQ</h3>
+            <p>Founded <code>reluhashai.com</code> in 2021 for consultancy and staffing services—delivering smart refrigerator solutions for IFB India and continuing work with Cryptogull—while now transitioning into product with <strong>DviQ</strong> for privacy-preserving LLM workflows.</p>
+          </div>
+        </li>
+        <li>
+          <div class="when">Small team &amp; trading</div>
+          <div>
+            <h3>Cryptogull (US)</h3>
+            <p>Built a small team and developed trading strategies, later continuing collaboration through ReluHash AI.</p>
+          </div>
+        </li>
+        <li>
+          <div class="when">Asset chatbots</div>
+          <div>
+            <h3>AIx (UK) — acquired by Blockchain.com</h3>
+            <p>Worked with UK-based AIx on asset-focused chatbots; the company was subsequently acquired by Blockchain.com.</p>
+          </div>
+        </li>
+        <li>
+          <div class="when">2016</div>
+          <div>
+            <h3>Distributed (UK) — started freelancing</h3>
+            <p>Began freelancing in 2016, building marketing mix models for music albums for UK-based Distributed.</p>
+          </div>
+        </li>
+      </ul>
+    </section>
+  </main>
+</div>
+
+<section id="contact" class="contact" aria-labelledby="contact-h">
+  <div class="wrap">
+    <h2 id="contact-h">Investor &amp; partnership inquiries</h2>
+    <a class="big" href="mailto:bippthk22@gmail.com?subject=DviQ%20Investor%20Inquiry">bippthk22@gmail.com</a>
+    <ul class="contact-links">
+      <li><a href="https://app.reluhashai.com/" target="_blank" rel="noopener">app.reluhashai.com</a></li>
+      <li><a href="https://samvad.reluhashai.com/studio" target="_blank" rel="noopener">samvad.reluhashai.com/studio</a></li>
+      <li><a href="https://www.linkedin.com/in/bipul-kumar-6b510a33/" target="_blank" rel="noopener">LinkedIn</a></li>
+    </ul>
+  </div>
+</section>
+
+<div class="wrap"><footer>© 2026 Dr. Bipul Kumar · DviQ / ReluHash AI</footer></div>
+</body>
+</html>
